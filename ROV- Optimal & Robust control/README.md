@@ -11,11 +11,7 @@ Without an active control system, the ROV is completely at the mercy of the ocea
 ### The Problem (Open Loop Simulation)
 Below is a simulation of the BlueROV2 in Open Loop under **Sea State 1** (Calm Sea). Notice how the position and attitude errors diverge almost immediately.
 
-
-
-https://github.com/user-attachments/assets/eaf17936-9be9-498e-ba6c-12a1035f821f
-
-
+![Open Loop 3D Simulation](docs/open_loop.mp4)
 
 ---
 
@@ -53,41 +49,17 @@ A key innovation in this repository is the **Custom 3D Simulator** built entirel
 To reject these disturbances, we synthesize several Linear Time-Invariant (LTI) controllers. The script `scripts/LTIControl.m` provides an interactive suite to test the following control laws:
 
 *   **State Feedback (Pole Placement)**: $u = -Kx$. Places the closed-loop poles in desired locations.
-*   **Linear Quadratic Regulator (LQR)**: Solves an optimal control problem to minimize the cost functional:
-    
-    ```math
-    J = \int_0^\infty (x^T Q x + u^T R u) dt
-    ```
-
+*   **Linear Quadratic Regulator (LQR)**: Solves an optimal control problem to minimize the cost functional: $J = \int_0^\infty (x^T Q x + u^T R u) dt$.
 *   **Linear Quadratic Gaussian (LQG)**: Combines the LQR with a Kalman Filter to optimally estimate states when the system is subjected to Gaussian noise.
-*   **$H_2$ Optimal Control**: Minimizes the $H_2$ norm of the closed-loop transfer function from disturbances $w$ to regulated outputs $z$, optimizing the expected RMS value of the output.
-    
-    ```math
-    \min_K ||T_{zw}||_2
-    ```
-
-*   **$H_\infty$ Optimal Control**: Minimizes the peak of the frequency response (the $H_\infty$ norm), ensuring the best possible attenuation of the worst-case disturbance energy.
-    
-    ```math
-    \min_K ||T_{zw}||_\infty
-    ```
-
-*   **$L_1$ Optimal Control**: Minimizes the $L_1$ norm (the peak amplitude of the output for bounded disturbances), providing strict bounds on the maximum deviation in the time domain.
-    
-    ```math
-    \min_K ||T_{zw}||_1
-    ```
-
+*   **$H_2$ Optimal Control**: Minimizes the $H_2$ norm of the closed-loop transfer function from disturbances $w$ to regulated outputs $z$, optimizing the expected RMS value of the output: $\min_K ||T_{zw}||_2$.
+*   **$H_\infty$ Optimal Control**: Minimizes the peak of the frequency response (the $H_\infty$ norm), ensuring the best possible attenuation of the worst-case disturbance energy: $\min_K ||T_{zw}||_\infty$.
+*   **$L_1$ Optimal Control**: Minimizes the $L_1$ norm (the peak amplitude of the output for bounded disturbances), providing strict bounds on the maximum deviation in the time domain: $\min_K ||T_{zw}||_1$.
 *   **Multi-Objective Control**: Uses Linear Matrix Inequalities (LMIs) to blend multiple specifications (e.g., minimizing $H_2$ norm while enforcing strict pole placement regions).
 
 ### Solution (H2 Control Simulation)
 By applying an optimal controller (e.g., the static $H_2$ controller), the ROV successfully fights the turbulent waves and maintains its station with millimeter precision.
 
-
-
-https://github.com/user-attachments/assets/686f85fb-2ace-451e-b26c-e9e01617783c
-
-
+![H2 Control 3D Simulation](docs/h2.mp4)
 
 ---
 
