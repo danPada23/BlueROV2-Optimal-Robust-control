@@ -11,7 +11,11 @@ Without an active control system, the ROV is completely at the mercy of the ocea
 ### The Problem (Open Loop Simulation)
 Below is a simulation of the BlueROV2 in Open Loop under **Sea State 1** (Calm Sea). Notice how the position and attitude errors diverge almost immediately.
 
-![Open Loop 3D Simulation](docs/open_loop.mp4)
+
+
+https://github.com/user-attachments/assets/9d670b66-8a89-4850-b6cc-1b1e35c1ade1
+
+
 
 ---
 
@@ -59,7 +63,11 @@ To reject these disturbances, we synthesize several Linear Time-Invariant (LTI) 
 ### Solution (H2 Control Simulation)
 By applying an optimal controller (e.g., the static $H_2$ controller), the ROV successfully fights the turbulent waves and maintains its station with millimeter precision.
 
-![H2 Control 3D Simulation](docs/h2.mp4)
+
+
+https://github.com/user-attachments/assets/b1336b32-0a99-44af-8ffb-87c3d2a6dc29
+
+
 
 ---
 
