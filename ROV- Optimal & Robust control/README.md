@@ -22,15 +22,15 @@ The mathematical model of the BlueROV2 follows the standard Fossen equations for
 
 **Kinematic Equation:**
 
-$$
+```math
 \dot{\eta} = J(\eta)\nu
-$$
+```
 
 **Dynamic Equation:**
 
-$$
+```math
 M \dot{\nu} + C(\nu)\nu + D(\nu)\nu + g(\eta) = \tau + w
-$$
+```
 
 Where $M$ is the inertia matrix, $C(\nu)$ is the Coriolis matrix, $D(\nu)$ is the hydrodynamic damping, $g(\eta)$ are the restoring forces (buoyancy/gravity), $\tau$ are the thruster control inputs, and $w$ represents the environmental disturbances.
 
@@ -51,28 +51,28 @@ To reject these disturbances, we synthesize several Linear Time-Invariant (LTI) 
 *   **State Feedback (Pole Placement)**: $u = -Kx$. Places the closed-loop poles in desired locations.
 *   **Linear Quadratic Regulator (LQR)**: Solves an optimal control problem to minimize the cost functional:
     
-    $$
+    ```math
     J = \int_0^\infty (x^T Q x + u^T R u) dt
-    $$
+    ```
 
 *   **Linear Quadratic Gaussian (LQG)**: Combines the LQR with a Kalman Filter to optimally estimate states when the system is subjected to Gaussian noise.
 *   **$H_2$ Optimal Control**: Minimizes the $H_2$ norm of the closed-loop transfer function from disturbances $w$ to regulated outputs $z$, optimizing the expected RMS value of the output.
     
-    $$
+    ```math
     \min_K ||T_{zw}||_2
-    $$
+    ```
 
 *   **$H_\infty$ Optimal Control**: Minimizes the peak of the frequency response (the $H_\infty$ norm), ensuring the best possible attenuation of the worst-case disturbance energy.
     
-    $$
+    ```math
     \min_K ||T_{zw}||_\infty
-    $$
+    ```
 
 *   **$L_1$ Optimal Control**: Minimizes the $L_1$ norm (the peak amplitude of the output for bounded disturbances), providing strict bounds on the maximum deviation in the time domain.
     
-    $$
+    ```math
     \min_K ||T_{zw}||_1
-    $$
+    ```
 
 *   **Multi-Objective Control**: Uses Linear Matrix Inequalities (LMIs) to blend multiple specifications (e.g., minimizing $H_2$ norm while enforcing strict pole placement regions).
 
